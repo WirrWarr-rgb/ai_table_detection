@@ -1,0 +1,42 @@
+{
+  "criterion": "Validation table F1 at polygon IoU 0.5, then page F1, then table F1 at IoU 0.75",
+  "archive_model": "yolo_refined",
+  "operating_points": {
+    "baseline": {
+      "model": "baseline",
+      "confidence": 0.2,
+      "pages": 36,
+      "read_errors": 0,
+      "page_f1": 0.48484848484848486,
+      "table_f1_iou_50": 0.17857142857142858,
+      "table_f1_iou_75": 0.14285714285714285
+    },
+    "yolo_keypoints": {
+      "model": "yolo_keypoints",
+      "confidence": 0.25,
+      "pages": 36,
+      "read_errors": 0,
+      "page_f1": 0.9767441860465116,
+      "table_f1_iou_50": 0.36363636363636365,
+      "table_f1_iou_75": 0.0
+    },
+    "yolo_box": {
+      "model": "yolo_box",
+      "confidence": 0.25,
+      "pages": 36,
+      "read_errors": 0,
+      "page_f1": 0.9767441860465116,
+      "table_f1_iou_50": 0.8181818181818182,
+      "table_f1_iou_75": 0.7575757575757576
+    },
+    "yolo_refined": {
+      "model": "yolo_refined",
+      "confidence": 0.25,
+      "pages": 36,
+      "read_errors": 0,
+      "page_f1": 0.9767441860465116,
+      "table_f1_iou_50": 0.8181818181818182,
+      "table_f1_iou_75": 0.7878787878787878
+    }
+  }
+}

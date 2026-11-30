@@ -1,0 +1,10 @@
+{
+  "archive": "data/raw/images 0.zip",
+  "model": "yolo_refined",
+  "confidence": 0.25,
+  "pages_total": 5000,
+  "pages_processed": 5000,
+  "read_errors": 0,
+  "pages_with_tables": 1959,
+  "tables_detected": 2786
+}
