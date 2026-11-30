@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <image id="0" name="00005_4_12_0_2.2_177_5512852.jpg" width="1440" height="954" />
+  <image id="1" name="00005_4_12_0_2.5_634_5505524.jpg" width="1440" height="1169" />
+  <image id="2" name="00007_4_12_0_2.5_571_5505836.jpg" width="1440" height="1184">
+    <polygon label="table" source="manual" occluded="0" points="86.4,91.1;1348.8,86.3;1353.6,1006.6;86.4,1011.4" z_order="0" />
+  </image>
+  <image id="3" name="00011_4_12_0_2.5_645_5506189.jpg" width="1440" height="1197" />
+  <image id="4" name="00014_48_301_0_-_9_13544245.jpg" width="978" height="1440" />
+  <image id="5" name="00023_4_12_0_2.4_529_5541162.jpg" width="1440" height="1157" />
+  <image id="6" name="00043_88_719_0_-_13_23555278.jpg" width="1074" height="1440" />
+  <image id="7" name="00044_11_692_0_-_95_100843990.jpg" width="1440" height="1192">
+    <polygon label="table" source="manual" occluded="0" points="62.4,105.7;1377.6,105.7;1377.6,1172.8;62.4,1168.0" z_order="0" />
+  </image>
+  <image id="8" name="00050_4_6_0_9.6_3382_72338275.jpg" width="1440" height="1154">
+    <polygon label="table" source="manual" occluded="0" points="67.2,91.4;686.4,91.4;691.2,1091.5;72.0,1101.1" z_order="0" />
+    <polygon label="table" source="manual" occluded="0" points="744.0,86.5;1368.0,86.5;1368.0,1091.5;739.2,1101.1" z_order="0" />
+  </image>
+  <image id="9" name="00060_62_127_0_-_18_104115646.jpg" width="1440" height="1242" />
+  <image id="10" name="00062_88_708_0_-_21_23746375.jpg" width="1440" height="1078">
+    <polygon label="table" source="manual" occluded="0" points="134.4,129.4;1272.0,115.0;1276.8,1054.0;144.0,1058.8" z_order="0" />
+  </image>
+  <image id="11" name="00137_8_56_0_2_233_38391279.jpg" width="1440" height="1143">
+    <polygon label="table" source="manual" occluded="0" points="38.4,76.8;1382.4,76.8;1377.6,1104.6;38.4,1104.6" z_order="0" />
+  </image>
+  <image id="12" name="00167_4_6_0_9.5_3306_72321254.jpg" width="1440" height="1173">
+    <polygon label="table" source="manual" occluded="0" points="62.4,67.3;681.6,62.5;686.4,1139.3;67.2,1139.3" z_order="0" />
+    <polygon label="table" source="manual" occluded="0" points="748.8,62.5;1368.0,62.5;1372.8,1139.3;748.8,1139.3" z_order="0" />
+  </image>
+  <image id="13" name="00170_62_127_0_-_7_104097420.jpg" width="940" height="1440" />
+  <image id="14" name="00196_48_301_0_-_9_13544307.jpg" width="989" height="1440" />
+  <image id="15" name="00210_48_301_0_-_22_13548700.jpg" width="1145" height="1440" />
+  <image id="16" name="00249_4_6_0_9.6_3382_72338473.jpg" width="1440" height="1145">
+    <polygon label="table" source="manual" occluded="0" points="28.8,52.7;696.0,47.9;700.8,1082.7;28.8,1092.3" z_order="0" />
+    <polygon label="table" source="manual" occluded="0" points="744.0,47.9;1377.6,47.9;1382.4,1068.3;734.4,1073.1" z_order="0" />
+  </image>
+  <image id="17" name="00256_4_6_0_9.5_3316_72324158.jpg" width="1440" height="1232">
+    <polygon label="table" source="manual" occluded="0" points="38.4,43.1;710.4,43.1;710.4,1188.9;43.2,1198.4" z_order="0" />
+    <polygon label="table" source="manual" occluded="0" points="729.6,47.9;1372.8,43.1;1406.4,1188.9;734.4,1198.4" z_order="0" />
+  </image>
+  <image id="18" name="00282_62_127_0_-_4_104097862.jpg" width="1440" height="1238" />
+  <image id="19" name="00335_4_6_0_9.5_3316_72324237.jpg" width="1440" height="1250">
+    <polygon label="table" source="manual" occluded="0" points="28.8,43.3;691.2,43.3;696.0,1226.0;24.0,1226.0" z_order="0" />
+    <polygon label="table" source="manual" occluded="0" points="715.2,43.3;1382.4,43.3;1382.4,1230.8;720.0,1230.8" z_order="0" />
+  </image>
+  <image id="20" name="00396_4_6_0_9.5_3316_72324300.jpg" width="1440" height="1246">
+    <polygon label="table" source="manual" occluded="0" points="33.6,43.1;681.6,38.3;681.6,1207.7;43.2,1207.7" z_order="0" />
+    <polygon label="table" source="manual" occluded="0" points="734.4,43.1;1401.6,38.3;1392.0,1222.0;734.4,1222.0" z_order="0" />
+  </image>
+  <image id="21" name="00413_62_127_0_-_9_104108024.jpg" width="1440" height="1252" />
+  <image id="22" name="00467_62_127_0_-_9_104108854.jpg" width="1440" height="1243" />
+  <image id="23" name="00469_4_12_0_1.3_27_5522174.jpg" width="1440" height="1143">
+    <polygon label="table" source="manual" occluded="0" points="153.6,134.5;686.4,134.5;686.4,960.5;158.4,974.9" z_order="0" />
+    <polygon label="table" source="manual" occluded="0" points="739.2,144.1;1262.4,144.1;1267.2,979.7;739.2,974.9" z_order="0" />
+  </image>
+  <image id="24" name="00488_4_12_0_1.3_27_5522099.jpg" width="1440" height="1156" />
+  <image id="25" name="00581_62_127_0_-_24_104130148.jpg" width="878" height="1440" />
+  <image id="26" name="00714_4_12_0_1.3_35_5526180.jpg" width="1440" height="1026" />
+  <image id="27" name="00721_4_12_0_1.3_52_5529937.jpg" width="1440" height="1020" />
+  <image id="28" name="00754_62_127_0_-_9_104113559.jpg" width="1440" height="1261" />
+  <image id="29" name="00780_62_127_0_-_7_104102494.jpg" width="870" height="1440" />
+  <image id="30" name="00796_62_127_0_-_24_104134103.jpg" width="956" height="1440" />
+  <image id="31" name="00869_4_12_0_1.3_52_5529492.jpg" width="1440" height="1019">
+    <polygon label="table" source="manual" occluded="0" points="307.2,163.4;753.6,163.4;748.8,826.7;312.0,821.9" z_order="0" />
+    <polygon label="table" source="manual" occluded="0" points="792.0,173.0;1248.0,173.0;1228.8,855.6;792.0,836.3" z_order="0" />
+  </image>
+  <image id="32" name="00873_4_12_0_1.3_52_5529480.jpg" width="1440" height="1021" />
+  <image id="33" name="00910_62_127_0_-_9_104116106.jpg" width="1440" height="1277" />
+  <image id="34" name="00956_62_127_0_-_9_104116816.jpg" width="948" height="1440" />
+  <image id="35" name="01021_62_127_0_-_24_104137450.jpg" width="925" height="1440" />
+</annotations>

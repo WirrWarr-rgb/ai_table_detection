@@ -1,0 +1,15 @@
+split,page_id,decision
+train,00008_4_12_0_2.4_423_5538217.jpg,Overlay covers the left part of the table; visible columns through the total row are marked.
+train,00012_4_6_0_7_2996_67604483.jpg,The two portions have different upper edges and separate ruled blocks on the scan; marked individually.
+train,00047_62_1105_0_1.2_2_20087699.jpg,One narrative entry on each page with a margin for notes; counted as prose.
+train,00053_88_676_0_-_15_80797622.jpg,The upper ruled block contains separate name and number columns; marked as one table.
+train,00205_48_301_0_-_18_13549643.jpg,List entries have prefixed numbers without distinct number columns; counted as a list.
+train,00270_4_6_0_1.2_122_58091256.jpg,The right-hand blank ledger block is struck through and omitted; the left is marked.
+val,00051_72_196_0_-_74_41108191.jpg,Only the left-hand table is legible; the fragment beyond the gutter is too narrow to resolve.
+val,00205_4_12_0_1.3_12_5519328.jpg,Title outside the table; the text and dated resolution columns are marked.
+val,00234_4_12_0_1.3_12_5519082.jpg,Title outside the table; the text and dated resolution columns are marked.
+val,00391_4_12_0_1.3_13_5533103.jpg,Title outside the table; the text and dated resolution columns are marked.
+test,00005_4_12_0_2.2_177_5512852.jpg,Faint grid shows through the paper under a letter; counted as a negative page.
+test,00011_4_12_0_2.5_645_5506189.jpg,Faint grid shows through a blank reverse beneath the letter; counted as a negative page.
+test,00137_8_56_0_2_233_38391279.jpg,The ruled numeric reference and name columns share the spread; marked as one table.
+test,00167_4_6_0_9.5_3306_72321254.jpg,The inner upper corners were estimated from the visible ruling on the torn spread.
