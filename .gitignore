@@ -1,0 +1,9 @@
+.venv/
+.cache/
+__pycache__/
+data/
+runs/
+*.pt
+*.zip
+results/metadata.csv
+results/predictions.jsonl
