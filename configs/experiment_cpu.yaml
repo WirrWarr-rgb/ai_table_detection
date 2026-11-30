@@ -1,0 +1,13 @@
+model: yolo26n-pose.pt
+imgsz: 416
+batch: 12
+epochs: 12
+seed: 42
+device: cpu
+workers: 0
+project: runs
+name: yat19_cpu_416
+mosaic: 0.2
+close_mosaic: 4
+translate: 0.05
+scale: 0.25
