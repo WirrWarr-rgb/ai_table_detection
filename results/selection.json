@@ -1,42 +1,30 @@
 {
-  "criterion": "Validation table F1 at polygon IoU 0.5, then page F1, then table F1 at IoU 0.75",
-  "archive_model": "yolo_refined",
-  "operating_points": {
-    "baseline": {
-      "model": "baseline",
-      "confidence": 0.2,
-      "pages": 36,
-      "read_errors": 0,
-      "page_f1": 0.48484848484848486,
-      "table_f1_iou_50": 0.17857142857142858,
-      "table_f1_iou_75": 0.14285714285714285
-    },
-    "yolo_keypoints": {
-      "model": "yolo_keypoints",
-      "confidence": 0.25,
-      "pages": 36,
-      "read_errors": 0,
-      "page_f1": 0.9767441860465116,
-      "table_f1_iou_50": 0.36363636363636365,
-      "table_f1_iou_75": 0.0
-    },
-    "yolo_box": {
-      "model": "yolo_box",
-      "confidence": 0.25,
-      "pages": 36,
-      "read_errors": 0,
-      "page_f1": 0.9767441860465116,
-      "table_f1_iou_50": 0.8181818181818182,
-      "table_f1_iou_75": 0.7575757575757576
-    },
-    "yolo_refined": {
-      "model": "yolo_refined",
-      "confidence": 0.25,
-      "pages": 36,
-      "read_errors": 0,
-      "page_f1": 0.9767441860465116,
-      "table_f1_iou_50": 0.8181818181818182,
-      "table_f1_iou_75": 0.7878787878787878
-    }
+  "split": "val",
+  "validation_pages": 36,
+  "criterion": "At least baseline table F1 at IoU 0.50 and at most one more false positive; maximize matches, then F1. Fall back to the highest F1 if no candidate qualifies.",
+  "admissible_candidates": 47,
+  "geometry": "lines",
+  "imgsz": 416,
+  "baseline": {
+    "checkpoint": "runs/pose/runs/yat19_cpu_416/weights/best.pt",
+    "confidence": 0.25,
+    "page_f1": 0.9767441860465116,
+    "table_f1_iou_50": 0.8181818181818182,
+    "table_f1_iou_75": 0.7575757575757576,
+    "true_positives": 27,
+    "false_positives": 6,
+    "false_negatives": 6
+  },
+  "checkpoint": {
+    "checkpoint": "runs/pose/runs/yat19_416_curated/weights/epoch4.pt",
+    "confidence": 0.175,
+    "page_f1": 0.975609756097561,
+    "table_f1_iou_50": 0.9206349206349206,
+    "table_f1_iou_75": 0.8253968253968254,
+    "true_positives": 29,
+    "false_positives": 1,
+    "false_negatives": 4,
+    "retry_halves": false,
+    "sha256": "8807f003b352eea74be5af3997a847c0e9000b116d368ef7beb7ea2aefddf1aa"
   }
 }

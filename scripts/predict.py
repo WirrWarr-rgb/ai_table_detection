@@ -5,6 +5,7 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -28,23 +29,54 @@ def box_corners(box):
     return [[left, top], [right, top], [right, bottom], [left, bottom]]
 
 
-def refine_box(table, keypoints, size):
-    pose = table_record(table["score"], keypoints, size)
-    if pose is None:
-        return table
-    points = np.asarray(pose["corners"])
-    unit_points = (points - points.min(axis=0)) / np.ptp(points, axis=0)
-    unit_box = np.asarray(box_corners([0, 0, 1, 1]))
-    if (np.abs(unit_points - unit_box) > 0.45).any():
-        return table
+def refine_with_lines(table, image):
     rectangle = np.asarray(table["corners"])
-    aligned = unit_points * np.ptp(rectangle, axis=0) + rectangle.min(axis=0)
-    # Keep most of the box geometry while allowing the edges to follow the scan.
-    adjusted = 0.70 * rectangle + 0.30 * aligned
-    return table_record(table["score"], adjusted, size) or table
+    left, top = rectangle[0]
+    right, bottom = rectangle[2]
+    crop = image.crop((int(left), int(top), int(np.ceil(right)), int(np.ceil(bottom)))).convert("L")
+    crop.thumbnail((640, 640), Image.Resampling.LANCZOS)
+    if min(crop.size) < 32:
+        return table
+
+    gray = cv2.GaussianBlur(np.asarray(crop), (3, 3), 0)
+    edges = cv2.Canny(gray, 50, 150)
+    segments = cv2.HoughLinesP(
+        edges, 1, np.pi / 360, threshold=max(20, crop.width // 6),
+        minLineLength=int(0.55 * crop.width), maxLineGap=max(2, crop.width // 12),
+    )
+    if segments is None:
+        return table
+
+    x1, y1, x2, y2 = segments.reshape(-1, 4).T
+    dy = (y2 - y1) * np.sign(x2 - x1)
+    angles = np.rad2deg(np.arctan2(dy, np.abs(x2 - x1)))
+    heights = (y1 + y2) / 2
+    near_horizontal = np.abs(angles) <= 8
+    upper = angles[near_horizontal & (heights <= crop.height / 3)]
+    lower = angles[near_horizontal & (heights >= 2 * crop.height / 3)]
+    # A border or a single line of text is insufficient evidence of table tilt.
+    if not len(upper) or not len(lower):
+        return table
+    upper_angle, lower_angle = np.median(upper), np.median(lower)
+    angle = (upper_angle + lower_angle) / 2
+    if abs(upper_angle - lower_angle) > 0.75 or abs(angle) < 0.75:
+        return table
+
+    radians = np.deg2rad(angle)
+    cosine, sine = np.cos(radians), np.sin(radians)
+    # Recover the dimensions of a rotated rectangle inside the original box.
+    width, height = right - left, bottom - top
+    system = [[cosine, abs(sine)], [abs(sine), cosine]]
+    half_width, half_height = np.linalg.solve(system, [width, height]) / 2
+    if half_width <= 0 or half_height <= 0:
+        return table
+    local = np.asarray(box_corners((-half_width, -half_height, half_width, half_height)))
+    rotation = np.array([[cosine, sine], [-sine, cosine]])
+    corners = local @ rotation + (rectangle[0] + rectangle[2]) / 2
+    return table_record(table["score"], corners, image.size) or table
 
 
-def load_detector(model, device, confidence, imgsz, geometry="keypoints"):
+def load_detector(model, device, confidence, imgsz):
     os.environ.setdefault("YOLO_CONFIG_DIR", str(Path(".cache/ultralytics").resolve()))
     from ultralytics import YOLO
 
@@ -54,21 +86,11 @@ def load_detector(model, device, confidence, imgsz, geometry="keypoints"):
         result = detector.predict(
             image, conf=confidence, imgsz=imgsz, device=device, verbose=False,
         )[0]
-        scores = result.boxes.conf.tolist()
-        boxes = result.boxes.xyxy.tolist()
-        keypoints = [None] * len(boxes)
-        if geometry != "box":
-            if result.keypoints is None or result.keypoints.xy.shape[1:] != (4, 2):
-                raise ValueError("Model must return four pose keypoints per table")
-            keypoints = result.keypoints.xy.tolist()
         tables = []
-        for score, box, points in zip(scores, boxes, keypoints, strict=True):
-            corners = points if geometry == "keypoints" else box_corners(box)
-            table = table_record(score, corners, image.size)
+        for score, box in zip(result.boxes.conf.tolist(), result.boxes.xyxy.tolist(), strict=True):
+            table = table_record(score, box_corners(box), image.size)
             if table is not None:
-                if geometry == "refined":
-                    table = refine_box(table, points, image.size)
-                tables.append(table)
+                tables.append(refine_with_lines(table, image))
         return tables
 
     return detect
@@ -85,7 +107,7 @@ def inference_arguments(parser, default_output):
     parser.add_argument("--output", type=Path, default=Path(default_output))
     parser.add_argument("--examples", type=Path)
     parser.add_argument("--device", default="cpu")
-    parser.add_argument("--confidence", type=float, default=0.5)
+    parser.add_argument("--confidence", type=float, default=0.175)
 
 
 def selected_rows(args):
@@ -160,14 +182,14 @@ def run_inference(args, detect, summary=None):
 
 def main():
     parser = argparse.ArgumentParser(description="Run a trained YOLO pose model over YAT-19 pages.")
-    inference_arguments(parser, "results/predictions.jsonl")
+    inference_arguments(parser, "data/final/predictions.jsonl")
     parser.add_argument("--weights", required=True, type=Path)
-    parser.add_argument("--imgsz", type=int, default=640)
-    parser.add_argument("--geometry", choices=("keypoints", "box", "refined"), default="keypoints",
-                        help="Use pose keypoints, box corners or box corners adjusted by keypoints.")
-    parser.add_argument("--summary", type=Path, default=Path("results/pages_with_tables.csv"))
+    parser.add_argument("--imgsz", type=int, default=416)
+    parser.add_argument("--geometry", choices=("lines",), default="lines",
+                        help="Use scan lines with box fallback.")
+    parser.add_argument("--summary", type=Path, default=Path("data/final/pages_with_tables.csv"))
     args = parser.parse_args()
-    detector = load_detector(args.weights, args.device, args.confidence, args.imgsz, args.geometry)
+    detector = load_detector(args.weights, args.device, args.confidence, args.imgsz)
     run_inference(args, detector, args.summary)
 
 

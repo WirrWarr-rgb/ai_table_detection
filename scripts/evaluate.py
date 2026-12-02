@@ -101,7 +101,8 @@ def main():
     parser.add_argument("predictions", nargs="+", type=Path)
     parser.add_argument("--truth", type=Path, default=Path("data/prepared/ground_truth.jsonl"))
     parser.add_argument("--split", choices=("val", "test"), default="test")
-    parser.add_argument("--output", type=Path, default=Path("results/metrics.csv"))
+    parser.add_argument("--pages", type=Path, help="Evaluate only these page IDs within the split.")
+    parser.add_argument("--output", type=Path, default=Path("data/final/metrics.csv"))
     parser.add_argument("--confidence", nargs="+", type=float, help="One confidence threshold per prediction file.")
     parser.add_argument("--examples", type=Path)
     parser.add_argument("--archive", type=Path, default=ARCHIVE)
@@ -111,6 +112,12 @@ def main():
     if len(thresholds) != len(args.predictions) or any(not 0 <= value <= 1 for value in thresholds):
         parser.error("Provide one confidence threshold in [0, 1] per prediction file.")
     targets = {page_id: row for page_id, row in read_jsonl(args.truth).items() if row["split"] == args.split}
+    if args.pages:
+        page_ids = set(args.pages.read_text(encoding="utf-8-sig").split())
+        missing = page_ids - targets.keys()
+        if missing:
+            parser.error(f"{len(missing)} selected pages lack ground truth in {args.split}")
+        targets = {page_id: row for page_id, row in targets.items() if page_id in page_ids}
     if not targets:
         parser.error(f"No ground-truth pages for {args.split}")
     names = [path.stem for path in args.predictions]

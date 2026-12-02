@@ -7,7 +7,7 @@ import yaml
 
 def main():
     parser = argparse.ArgumentParser(description="Train a four-keypoint YOLO pose model.")
-    parser.add_argument("--config", type=Path, default=Path("configs/train.yaml"))
+    parser.add_argument("--config", type=Path, default=Path("configs/experiment_cpu.yaml"))
     parser.add_argument("--data", type=Path, default=Path("data/prepared/dataset.yaml"))
     parser.add_argument("--device")
     args = parser.parse_args()

@@ -1,9 +1,0 @@
-model: yolo26n-pose.pt
-imgsz: 640
-batch: 4
-epochs: 40
-seed: 42
-device: cpu
-workers: 0
-project: runs
-name: yat19_pose

@@ -1,0 +1,26 @@
+{
+  "train": {
+    "scans": 316,
+    "scans_with_tables": 164,
+    "tables": 210,
+    "archive_cases": 263
+  },
+  "val": {
+    "scans": 36,
+    "scans_with_tables": 21,
+    "tables": 33,
+    "archive_cases": 21
+  },
+  "test90": {
+    "scans": 90,
+    "scans_with_tables": 29,
+    "tables": 37,
+    "archive_cases": 76
+  },
+  "fresh24": {
+    "scans": 24,
+    "scans_with_tables": 10,
+    "tables": 11,
+    "archive_cases": 24
+  }
+}

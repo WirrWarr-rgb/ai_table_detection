@@ -1,10 +1,12 @@
 {
   "archive": "data/raw/images 0.zip",
-  "model": "yolo_refined",
-  "confidence": 0.25,
-  "pages_total": 5000,
-  "pages_processed": 5000,
+  "model": "yat19_416_curated",
+  "checkpoint": "runs/pose/runs/yat19_416_curated/weights/epoch4.pt",
+  "imgsz": 416,
+  "confidence": 0.175,
+  "geometry": "lines",
+  "images_processed": 5000,
   "read_errors": 0,
-  "pages_with_tables": 1959,
-  "tables_detected": 2786
+  "pages_with_detections": 1849,
+  "detected_contours": 2640
 }

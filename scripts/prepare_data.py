@@ -68,7 +68,7 @@ def choose_pages(rows, count, seed):
 def main():
     parser = argparse.ArgumentParser(description="Index a YAT-19 ZIP and extract selected pages.")
     parser.add_argument("--archive", type=Path, default=ARCHIVE)
-    parser.add_argument("--metadata", type=Path, default=Path("results/metadata.csv"))
+    parser.add_argument("--metadata", type=Path, default=Path("data/raw/metadata.csv"))
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument("--sample-size", type=int, help="Create a reproducible annotation split if it is absent.")
     parser.add_argument("--seed", type=int, default=42)
